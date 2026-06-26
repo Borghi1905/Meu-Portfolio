@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  --absolute-black: #050505;
+  --secondary-black: #0d0d0d;
+  --dark-purple: #2a0a5e;
+  --neon-purple: #7b2fff;
+  --glow-purple: #b04dff;
+  --white: #ffffff;
+}
+
+@theme {
+  --color-absolute-black: #050505;
+  --color-secondary-black: #0d0d0d;
+  --color-dark-purple: #2a0a5e;
+  --color-neon-purple: #7b2fff;
+  --color-glow-purple: #b04dff;
+  --color-white: #ffffff;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(123, 47, 255, 0.16), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(176, 77, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 50% 80%, rgba(42, 10, 94, 0.32), transparent 36%),
+    #050505;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(123, 47, 255, 0.28);
+  color: #fff;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(176, 77, 255, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 0 30px rgba(123, 47, 255, 0.08),
+    0 0 80px rgba(123, 47, 255, 0.06);
+}
+
+.neon-border {
+  position: relative;
+}
+
+.neon-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(123, 47, 255, 0.9),
+    rgba(176, 77, 255, 0.35),
+    rgba(123, 47, 255, 0.15)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 12px rgba(123, 47, 255, 0.35),
+    0 0 28px rgba(176, 77, 255, 0.22);
+}
+
+.purple-smoke {
+  position: absolute;
+  inset: auto;
+  filter: blur(60px);
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.45;
+  background: radial-gradient(circle, rgba(176, 77, 255, 0.22), rgba(123, 47, 255, 0.02), transparent 70%);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(176, 77, 255, 0.32),
+    transparent
+  );
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(123, 47, 255, 0.15),
+      0 0 42px rgba(176, 77, 255, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 24px rgba(123, 47, 255, 0.28),
+      0 0 64px rgba(176, 77, 255, 0.16);
+  }
+}
+
+@keyframes borderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(123, 47, 255, 0.05),
+    rgba(176, 77, 255, 0.9),
+    rgba(123, 47, 255, 0.08),
+    rgba(176, 77, 255, 0.7)
+  );
+  background-size: 200% 200%;
+  animation: borderShift 4.5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.oni-shadow {
+  filter:
+    drop-shadow(0 0 24px rgba(123, 47, 255, 0.22))
+    drop-shadow(0 0 80px rgba(176, 77, 255, 0.16));
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
